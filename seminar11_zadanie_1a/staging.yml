@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Očistení a pretypovaní používatelia zo zdroja bronze.users.
+    columns:
+      - name: user_id
+        description: Identifikátor používateľa.
+        data_tests: [unique, not_null]
+      - name: age
+        description: Identifikátor vekovej skupiny.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_age_group')
+                field: id_age_group
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+      - name: occupation_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_occupations')
+                field: id_occupations
+
+  - name: stg_age_group
+    columns:
+      - name: id_age_group
+        data_tests: [unique, not_null]
+
+  - name: stg_genres
+    columns:
+      - name: id_genres
+        data_tests: [unique, not_null]
+
+  - name: stg_genres_movies
+    columns:
+      - name: id_genres_movies
+        data_tests: [unique, not_null]
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: id_movies
+      - name: genres_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_genres')
+                field: id_genres
+
+  - name: stg_movies
+    columns:
+      - name: id_movies
+        data_tests: [unique, not_null]
+      - name: title_movies
+        data_tests: [not_null]
+
+  - name: stg_occupations
+    columns:
+      - name: id_occupations
+        data_tests: [unique, not_null]
+
+  - name: stg_ratings
+    columns:
+      - name: id_ratings
+        data_tests: [unique, not_null]
+      - name: user_id_ratings
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: movie_id_ratings
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: id_movies
+      - name: rating_ratings
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: rated_at_ratings
+        data_tests: [not_null]

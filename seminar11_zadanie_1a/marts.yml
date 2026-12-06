@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: Používatelia s vekovou skupinou a povolaním.
+    columns:
+      - name: user_id
+        data_tests: [not_null, unique]
+
+  - name: dim_movie
+    description: Filmy s rokom uvedenia a zoznamom žánrov.
+    columns:
+      - name: movie_id
+        data_tests: [not_null, unique]
+
+  - name: dim_date
+    description: Kalendárne dni, v ktorých vzniklo aspoň jedno hodnotenie.
+    columns:
+      - name: date_id
+        data_tests: [not_null, unique]
+
+  - name: dim_time
+    description: Časy hodnotení v UTC s presnosťou na sekundy a s časťou dňa.
+    columns:
+      - name: time_id
+        data_tests: [not_null, unique]
+
+  - name: fact_rating
+    description: Jeden riadok na hodnotenie filmu používateľom.
+    columns:
+      - name: rating_id
+        data_tests: [not_null, unique]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: rating_count
+        description: Celkový počet hodnotení daného filmu, opakovaný pri každom hodnotení.

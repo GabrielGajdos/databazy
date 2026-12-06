@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: rpt_ratings_by_month
+    description: Počet hodnotení, priemerné skóre a počet aktívnych používateľov podľa mesiaca.
+  - name: rpt_movie_ratings
+    description: Počet hodnotení a priemerné skóre podľa filmu.
+    columns:
+      - name: avg_rating
+        description: Priemer bez zaokrúhlenia na presné zoradenie filmov.
+  - name: rpt_ratings_by_age_group
+    description: Počet hodnotení, priemerné skóre a počet aktívnych používateľov podľa vekovej skupiny.
